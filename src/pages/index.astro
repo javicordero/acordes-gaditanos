@@ -10,7 +10,6 @@ import BannerCoac2026 from '../components/page/BannerCoac2026.astro';
 import AnunciateAqui from '../components/right-column/AnunciateAqui.astro';
 import AnunciateIndex from '../components/page/AnunciateIndex.astro';
 import Hero from '../components/page/Hero.astro';
-import BannerInstalarApp from '../components/pwa/BannerInstalarApp.astro';
 import { parseSpanishDate, sortByYearDesc } from '../lib/index';
 import { contarCreditosAutores } from '../lib/autores';
 import { cargarHubs } from '../lib/hubs-contenido';
@@ -50,9 +49,7 @@ const { modalidad, pieza, decada } = await cargarHubs();
     <!-- <AnunciateIndex /> -->
 
     <div class='section section--novedades'>
-      <CardsGroup year={'Novedades'} acordes={ultimos}>
-        <BannerInstalarApp slot='notice' ubicacion='portada' />
-      </CardsGroup>
+      <CardsGroup year={'Novedades'} acordes={ultimos} />
       <div class='container-layout ver-mas-wrapper'>
         <a
           href='/novedades'

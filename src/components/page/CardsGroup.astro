@@ -36,8 +36,6 @@ const Heading = headingAs;
       {subtitle && <h3>{subtitle}</h3>}
     </header>
 
-    <slot name='notice' />
-
     <slot />
 
     <div class:list={['acordes-grid', { 'acordes-grid--progresivo': progresivo }]} role='region' aria-labelledby={headingId}>
