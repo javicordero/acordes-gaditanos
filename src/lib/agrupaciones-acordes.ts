@@ -83,9 +83,7 @@ export const AGRUPACIONES: Record<ClaveAgrupacion, Agrupacion> = {
     resumen:
       'Doce acordes que se tocan sin cejilla, con dos o tres dedos y cuerdas al aire. Son los primeros que se aprenden y con ellos ya se acompañan coplas enteras.',
     intro: [
-      'Antes de la cejilla y de las séptimas raras está esto: doce formas que caben en tres trastes, dejan cuerdas al aire y se colocan con dos o tres dedos. No son acordes «de juguete»: con ellos se tocan pasodobles, tangos y casi cualquier canción. La única condición es que la mano izquierda no tenga que atravesar el mástil.',
-      'El orden no es casual. Van en parejas, y cada pareja es el mismo acorde con un dedo menos: Mim y Mim7, Lam y Lam7, Do y Domaj7, Sol y Sol7. Así se aprende el gesto antes que la memoria; si sabes el de arriba, ya sabes el de abajo y entiendes por qué suenan distintos.',
-      'Los diagramas están en afinación estándar (Mi-La-Re-Sol-Si-Mi). La × es una cuerda que no se toca y el ○ una cuerda al aire. Si todavía no sabes leerlos, en la ficha de cada acorde tienes la digitación cuerda por cuerda y todas sus posiciones.',
+      'Doce formas que caben en tres trastes, dejan cuerdas al aire y se colocan con dos o tres dedos. Con ellas se acompañan coplas enteras, sin cejilla y sin atravesar el mástil.',
     ],
     criterio: 'sin-cejilla',
     criterioTexto:
@@ -204,9 +202,7 @@ export const AGRUPACIONES: Record<ClaveAgrupacion, Agrupacion> = {
     resumen:
       'Once acordes con cejilla, las dos formas que lo explican todo y una progresión en Fa para perderle el miedo al dedo índice.',
     intro: [
-      'La cejilla es el mismo acorde movido de sitio. Con una sola forma —la de Mi o la de La— tienes los doce tonos: basta con deslizar la mano por el mástil. Por eso quien acompaña coplas cambia de tono sin pensar: no aprende doce acordes, aprende dos formas.',
-      'Aquí están las once cejillas que más se usan, del traste 1 al 4. Las primeras aparecen en cualquier canción; las últimas ya piden un mástil que responda. Todas se tocan con el índice atravesado y los otros tres dedos formando el acorde por delante.',
-      'Un aviso: la cejilla no se aprieta con el pulgar, se aprieta con el brazo. Si el índice se cansa, gira la muñeca hacia delante y deja que el peso de la mano haga el trabajo. Y si una cuerda interior no suena, casi nunca es la cejilla: es que el dedo está demasiado lejos del traste.',
+      'La cejilla es el mismo acorde movido de sitio: con la forma de Mi o la de La tienes los doce tonos. Aquí están las once que más se usan, del traste 1 al 4.',
     ],
     criterio: 'con-cejilla',
     criterioTexto:
@@ -319,9 +315,7 @@ export const AGRUPACIONES: Record<ClaveAgrupacion, Agrupacion> = {
     resumen:
       'Los acordes que mejor responden en una guitarra de nailon: bajos al aire, primera posición y la cadencia andaluza que define el sonido español.',
     intro: [
-      'Una guitarra española no suena como una acústica de acero, y no solo por el material. El nailon tiene menos ataque y más cuerpo: las cuerdas al aire duran, los bajos se mezclan y las posiciones altas se apagan antes. Por eso los acordes que mejor le sientan son los que dejan cuerdas al aire y apoyan la fundamental en la 6ª o en la 5ª.',
-      'Esta selección no va de dificultad —hay dos cejillas— sino de sonoridad. Son los acordes con los que se acompaña de verdad en guitarra española: los que mantienen el bajo sonando mientras el pulgar hace el rasgueo y los que permiten dejar vibrar las cuerdas sin que se emborronen.',
-      'La prueba está en la cadencia andaluza: Lam–Sol–Fa–Mi. Cuatro acordes, dos con cejilla, y el sonido español por excelencia. Si te suena limpia y sin cortes, la guitarra y la mano están en el sitio.',
+      'El nailon tiene menos ataque y más cuerpo: las cuerdas al aire duran y los bajos se mezclan. Estos son los acordes que mejor le sientan, en primera posición y con la fundamental en la 6ª o la 5ª.',
     ],
     criterio: 'primera-posicion',
     criterioTexto:
@@ -428,9 +422,7 @@ export const AGRUPACIONES: Record<ClaveAgrupacion, Agrupacion> = {
     resumen:
       'Los doce acordes que más salen en el cancionero, con el número real de coplas que los usan y la vuelta que se repite en el carnaval.',
     intro: [
-      'El carnaval de Cádiz tiene repertorio propio, pero armonía de siempre: tonalidades de La y de Do, dominantes que empujan y pocos acordes raros. Esta lista sale de contar las fichas del cancionero una por una: no es una selección de gustos, es lo que de verdad se toca.',
-      'El orden es el de apariciones. Mi7 encabeza la lista y le siguen Sol, Do, Re y Lam. Que un dominante esté por delante de tónicas y menores dice mucho del estilo: el carnaval vive de la tensión que resuelve en la frase siguiente.',
-      'Cada tarjeta indica en cuántas coplas aparece el acorde y enlaza a su ficha, donde tienes todas las posiciones. Abajo, la progresión más repetida para acompañar una letra desde el primer compás.',
+      'El carnaval tiene armonía de siempre: tonalidades de La y de Do, dominantes que empujan y pocos acordes raros. Esta lista sale de contar las fichas del cancionero una por una.',
     ],
     criterio: 'coplas',
     coplasMinimas: 200,

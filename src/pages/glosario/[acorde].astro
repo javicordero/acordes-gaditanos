@@ -80,7 +80,6 @@ const alias = (ALIAS_SUFIJO[entrada.sufijo] ?? []).map((sufijo) => ({
   es: `${entrada.raiz}${sufijo}`,
   en: notacionInglesa({ ...entrada, sufijo }),
 }));
-const textoAlias = alias.map((a) => `${a.es} (${a.en})`).join(' o ');
 
 const titulo = tituloSeoAcorde(etiqueta, ingles);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
@@ -168,9 +167,9 @@ const textoEnarmonico = etiquetaEnarmonica
           >) en guitarra
         </h1>
         <p class='acorde-pagina__intro'>
-          Aprende cómo tocar el acorde {etiqueta} ({ingles}) en guitarra: es {nombreCompletoTipo} y
-          aquí tienes {totalPosiciones} {totalPosiciones === 1 ? 'posición' : 'posiciones'} con
-          diagrama, la digitación de cada cuerda y las coplas del Carnaval de Cádiz que lo usan.
+          Cómo tocar {etiqueta} ({ingles}) en guitarra: {totalPosiciones}
+          {totalPosiciones === 1 ? 'posición' : 'posiciones'} con diagrama, digitación y las coplas
+          que lo usan.
         </p>
         <ul class='acorde-pagina__fichas'>
           <li>
@@ -192,46 +191,14 @@ const textoEnarmonico = etiquetaEnarmonica
             <strong>{nombreCompletoTipo}</strong>
           </li>
         </ul>
-        <p class='acorde-pagina__alias'>
-          También se escribe <strong>{ingles}</strong> (notación inglesa) y se conoce como{' '}
-          <strong>{nombreCompletoTipo}</strong>.
-          {
-            etiquetaEnarmonica && (
-              <>
-                {' '}
-                Su grafía enarmónica es <strong>{textoEnarmonico}</strong>.
-              </>
-            )
-          }
-          {
-            alias.length > 0 && (
-              <>
-                {' '}
-                También aparece como <strong>{textoAlias}</strong>.
-              </>
-            )
-          }
-        </p>
       </header>
 
       <section class='acorde-pagina__seccion'>
         <h2>Cómo tocar <span class='sin-mayusculas'>{etiqueta}</span> en guitarra</h2>
         <p>
-          Para tocar {etiqueta} en guitarra, la forma más habitual es la primera posición:
+          La forma más habitual es la primera posición:
           {primera ? ` ${primera.resumen.replace(/\.$/, '')}.` : ''}
-          {totalPosiciones > 1
-            ? ' Según el registro de la copla puede convenir otra posición; abajo las tienes todas.'
-            : ''}
-        </p>
-        {textoNotas && (
-          <p>
-            El acorde {etiqueta} se forma con las notas {textoNotas}.
-          </p>
-        )}
-        <p class='acorde-pagina__nota'>
-          Los diagramas están en afinación estándar (Mi-La-Re-Sol-Si-Mi). La <strong>×</strong> es
-          una cuerda que no se toca y el <strong>○</strong> una cuerda que suena al aire. Cada
-          diagrama indica su posición en el mástil.
+          {textoNotas && <> Se forma con las notas {textoNotas}.</>}
         </p>
       </section>
 
@@ -433,7 +400,6 @@ const textoEnarmonico = etiquetaEnarmonica
   }
 
   .acorde-pagina__intro,
-  .acorde-pagina__alias,
   .acorde-pagina__nota {
     max-width: 75ch;
     line-height: 1.6;
@@ -443,7 +409,6 @@ const textoEnarmonico = etiquetaEnarmonica
     margin-top: 14px;
   }
 
-  .acorde-pagina__alias,
   .acorde-pagina__nota {
     margin-top: 10px;
     font-size: 0.82rem;

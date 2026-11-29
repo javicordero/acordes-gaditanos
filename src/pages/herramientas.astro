@@ -8,7 +8,6 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/page/Breadcrumb.astro';
 import Anuncio2 from '../components/right-column/anuncios/Anuncio2.astro';
-import { LISTA_AGRUPACIONES } from '../lib/agrupaciones-acordes';
 
 const title = 'Herramientas de guitarra: afinador, transportador y glosario';
 const description =
@@ -23,11 +22,7 @@ const herramientas = [
     clave: 'afinador',
     etiqueta: 'Afinar',
     titulo: 'Afinador de guitarra',
-    texto:
-      'Afina las seis cuerdas con el micrófono del móvil. Te dice la nota que suena, la cuerda que es y cuántos cents te desvías, con una aguja que se queda en el centro cuando está afinada.',
-    cuando:
-      'antes de grabar, de ensayar o de tocar en una actuación, y cada vez que cambies las cuerdas.',
-    necesitas: 'el micrófono del dispositivo y dar permiso al navegador.',
+    texto: 'Afina las seis cuerdas con el micrófono del móvil y una aguja que se centra al afinar.',
     href: '/afinador-guitarra',
     cta: 'Abrir el afinador',
     evento: 'click_herramienta_afinador',
@@ -36,11 +31,7 @@ const herramientas = [
     clave: 'transportador',
     etiqueta: 'Cambiar de tono',
     titulo: 'Transportador de acordes',
-    texto:
-      'Sube o baja el tono de un cifrado completo sin tocar la letra. Pega los acordes, elige los semitonos y copia el resultado con la alineación intacta.',
-    cuando:
-      'la copla te queda alta o baja para la voz, o quieres tocar con formas cómodas usando cejilla.',
-    necesitas: 'pegar el cifrado en texto plano, con los acordes en su línea.',
+    texto: 'Sube o baja el tono de un cifrado sin tocar la letra y copia el resultado alineado.',
     href: '/transportar-acordes',
     cta: 'Abrir el transportador',
     evento: 'click_herramienta_transportador',
@@ -49,11 +40,7 @@ const herramientas = [
     clave: 'reconocer',
     etiqueta: 'Identificar',
     titulo: 'Reconocer acordes',
-    texto:
-      'Dibuja en el mástil qué cuerdas pisas y cuáles suenan al aire. Te dice el acorde más probable, las notas que lo forman, las que faltan y otras lecturas posibles.',
-    cuando:
-      'sacas una postura de oído, ves un diagrama que no entiendes o dudas del nombre de un acorde.',
-    necesitas: 'nada: solo pulsar los trastes en la pantalla.',
+    texto: 'Dibuja la postura en el mástil y te dice el acorde, sus notas y otras lecturas.',
     href: '/reconocer-acorde',
     cta: 'Abrir el reconocedor',
     evento: 'click_herramienta_reconocer',
@@ -62,10 +49,7 @@ const herramientas = [
     clave: 'glosario',
     etiqueta: 'Buscar',
     titulo: 'Glosario de acordes',
-    texto:
-      '605 acordes con todas sus posiciones, la digitación cuerda por cuerda, las notas que los forman y las coplas del Carnaval que los usan. Se busca por notación española o inglesa.',
-    cuando: 'necesitas aprender un acorde nuevo o comprobar una posición concreta.',
-    necesitas: 'el nombre del acorde o una fundamental por la que empezar.',
+    texto: '605 acordes con todas sus posiciones, la digitación y las coplas que los usan.',
     href: '/glosario',
     cta: 'Abrir el glosario',
     evento: 'click_herramienta_glosario',
@@ -138,9 +122,8 @@ const faqSchema = {
       <header class='herramientas__header'>
         <h1 class='titulo-pagina'>Herramientas de guitarra</h1>
         <p class='herramientas__intro'>
-          Cuatro herramientas para tocar mejor: afinar, cambiar de tono, identificar un acorde y
-          buscarlo con todas sus posiciones. Todas funcionan en el navegador, sin instalar nada y sin
-          registro.
+          Afinar, cambiar de tono, identificar un acorde y buscarlo con todas sus posiciones. Todo en
+          el navegador, sin instalar nada.
         </p>
       </header>
 
@@ -159,12 +142,6 @@ const faqSchema = {
                 <p class='herramienta-card__etiqueta'>{herramienta.etiqueta}</p>
                 <h2 id={`herramienta-${herramienta.clave}`}>{herramienta.titulo}</h2>
                 <p>{herramienta.texto}</p>
-                <p class='herramienta-card__detalle'>
-                  <strong>Cuándo te sirve:</strong> {herramienta.cuando}
-                </p>
-                <p class='herramienta-card__detalle'>
-                  <strong>Qué necesitas:</strong> {herramienta.necesitas}
-                </p>
                 <span class='herramienta-card__cta'>{herramienta.cta} →</span>
               </a>
             </section>
@@ -173,31 +150,6 @@ const faqSchema = {
       </div>
 
       <Anuncio2 class='herramientas__anuncio' />
-
-      <section class='herramientas__seccion' aria-labelledby='empezando'>
-        <h2 id='empezando'>Si estás empezando</h2>
-        <p>
-          No hace falta aprenderse todos los acordes. Estas cuatro selecciones están pensadas para
-          avanzar sin perderse: primero los fáciles, después la cejilla, luego el sonido y, cuando ya
-          te suenen, el repertorio del Carnaval.
-        </p>
-        <ul class='herramientas__selecciones'>
-          {
-            LISTA_AGRUPACIONES.map((grupo) => (
-              <li>
-                <a
-                  href={`/${grupo.slug}`}
-                  data-ga-event='click_seleccion_hub'
-                  data-ga-params={JSON.stringify({ destino: grupo.clave })}
-                >
-                  <strong>{grupo.h1}</strong>
-                  <span>{grupo.resumen}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
 
       <section class='herramientas__seccion herramientas__faq' aria-labelledby='faq'>
         <h2 id='faq'>Preguntas frecuentes</h2>
@@ -304,14 +256,6 @@ const faqSchema = {
     line-height: 1.55;
   }
 
-  .herramienta-card__detalle {
-    color: var(--text-secondary-color);
-  }
-
-  .herramienta-card__detalle strong {
-    color: var(--primary-color);
-  }
-
   .herramienta-card__cta {
     margin-top: auto;
     padding-top: 8px;
@@ -347,50 +291,6 @@ const faqSchema = {
   .herramientas__seccion p {
     line-height: 1.6;
     max-width: 80ch;
-  }
-
-  .herramientas__selecciones {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .herramientas__selecciones li {
-    border: 2px solid var(--primary-color);
-  }
-
-  .herramientas__selecciones a {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    height: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    font-weight: 700;
-    color: var(--link-color);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .herramientas__selecciones a:hover {
-    color: var(--link-hover-color);
-  }
-
-  .herramientas__selecciones li:hover {
-    border-color: var(--link-color);
-  }
-
-  .herramientas__selecciones strong {
-    font-weight: 700;
-  }
-
-  .herramientas__selecciones span {
-    font-size: 0.78rem;
-    line-height: 1.5;
-    color: var(--text-secondary-color);
   }
 
   .herramientas__faq-item {
@@ -439,10 +339,6 @@ const faqSchema = {
 
   @media (max-width: 640px) {
     .herramientas__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .herramientas__selecciones {
       grid-template-columns: 1fr;
     }
   }

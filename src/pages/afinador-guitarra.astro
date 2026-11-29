@@ -94,8 +94,7 @@ const faqSchema = {
         <h1 class='titulo-pagina'>Afinador de guitarra online gratis</h1>
         <p class='afinador-pagina__intro'>
           Afina las seis cuerdas con el micrófono del móvil o del ordenador. Pulsa «Activar
-          micrófono», toca una cuerda y mira la aguja: si se queda en el centro, está afinada. Sin
-          instalar nada, sin registro y sin enviar el audio a ningún sitio.
+          micrófono» y mira la aguja: en el centro, está afinada.
         </p>
       </header>
 
@@ -111,23 +110,11 @@ const faqSchema = {
         <ol class='afinador-pagina__lista'>
           <li>Activa el micrófono y permite el acceso cuando el navegador lo pregunte.</li>
           <li>
-            Empieza por la 6ª cuerda (Mi grave). Púlsala con el pulgar, sin apretar de más, y deja
-            que suene dos o tres segundos.
+            Empieza por la 6ª cuerda, púlsala y gira el clavijero hasta que la aguja quede en el
+            centro.
           </li>
-          <li>
-            Mira la nota y los cents: si la aguja está a la izquierda, la cuerda está baja; si está a
-            la derecha, está alta. Gira el clavijero poco a poco.
-          </li>
-          <li>
-            Repite hasta que la nota sea la de la cuerda y la aguja quede dentro de la zona central
-            (±5 cents).
-          </li>
-          <li>Sigue por la 5ª, 4ª, 3ª, 2ª y 1ª. Al final, comprueba de nuevo la 6ª.</li>
+          <li>Sigue por la 5ª, 4ª, 3ª, 2ª y 1ª y comprueba de nuevo la 6ª.</li>
         </ol>
-        <p>
-          Las cuerdas nuevas se desafinan durante los primeros días. Afina, estira un poco cada
-          cuerda con la mano y vuelve a afinar: aguantará más tiempo.
-        </p>
       </section>
 
       <section class='afinador-pagina__seccion' aria-labelledby='frecuencias'>
@@ -161,46 +148,20 @@ const faqSchema = {
         <h2 id='como-usar'>Cómo leer el afinador</h2>
         <ul class='afinador-pagina__lista'>
           <li>
-            <strong>Nota.</strong> Es la nota que está sonando y la octava. Si tocas la 5ª cuerda,
-            debe poner La2.
+            <strong>Nota.</strong> La que está sonando y su octava: la 5ª cuerda debe dar La2.
           </li>
           <li>
-            <strong>Cents.</strong> La desviación respecto a esa nota. 100 cents son un semitono; lo
-            normal es dejar la cuerda a menos de 5.
+            <strong>Cents.</strong> Desviación respecto a esa nota: 100 son un semitono y lo normal es
+            dejarla por debajo de 5.
           </li>
           <li>
-            <strong>Aguja.</strong> A la izquierda, la cuerda está baja; a la derecha, alta. La zona
-            central es la afinación correcta.
+            <strong>Aguja.</strong> A la izquierda, la cuerda está baja; a la derecha, alta.
           </li>
           <li>
-            <strong>Cuerda.</strong> Cuando la nota coincide con una de las seis, se marca en la fila
-            de abajo y se indica el número de cuerda.
+            <strong>Cuerda.</strong> Cuando la nota coincide con una de las seis, se marca abajo con
+            su número.
           </li>
         </ul>
-      </section>
-
-      <section class='afinador-pagina__seccion' aria-labelledby='alternativas'>
-        <h2 id='alternativas'>Afinación estándar y afinaciones alternativas</h2>
-        <p>
-          El afinador reconoce cualquier nota, no solo las seis al aire, así que también sirve para
-          comprobar un traste o una nota suelta. La referencia es la afinación estándar
-          (Mi-La-Re-Sol-Si-Mi). Si tocas en una afinación abierta o con la 6ª en Re, la nota que
-          verás será la real de cada cuerda, no la de la tabla.
-        </p>
-        <p>
-          Para una afinación alternativa no hay una herramienta propia: afina la cuerda que cambia
-          con la nota que corresponda (por ejemplo, Re2 para la 6ª en Re) y deja las demás igual.
-        </p>
-      </section>
-
-      <section class='afinador-pagina__seccion' aria-labelledby='permisos'>
-        <h2 id='permisos'>Si el micrófono no funciona</h2>
-        <p>
-          El navegador solo deja usar el micrófono si le das permiso. Si lo denegaste sin querer,
-          ábrelo en el candado de la barra de direcciones y vuelve a cargar la página. En iPhone,
-          revisa Ajustes → Safari → Micrófono. Si el aviso dice que está ocupado, cierra la
-          aplicación que lo esté usando.
-        </p>
       </section>
 
       <section class='afinador-pagina__seccion afinador-pagina__faq' aria-labelledby='faq'>
@@ -217,15 +178,11 @@ const faqSchema = {
 
       <p class='afinador-pagina__cierre'>
         Con la guitarra afinada, busca el acorde en el
-        <a href='/glosario' data-ga-event='click_glosario_afinador'>glosario completo</a>, cambia
-        el tono de una copla en el
+        <a href='/glosario' data-ga-event='click_glosario_afinador'>glosario</a> o cambia el tono en
+        el
         <a href='/transportar-acordes' data-ga-event='click_transportador_afinador'
-          >transportador de acordes</a
-        >{' '}o comprueba una postura en el
-        <a href='/reconocer-acorde' data-ga-event='click_reconocer_afinador'
-          >reconocedor de acordes</a
-        >. Tienes todas las herramientas en
-        <a href='/herramientas' data-ga-event='click_herramientas_afinador'>herramientas</a>.
+          >transportador</a
+        >.
       </p>
     </article>
   </div>

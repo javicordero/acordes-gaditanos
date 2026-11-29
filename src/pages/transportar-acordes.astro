@@ -99,9 +99,8 @@ const faqSchema = {
       <header class='transporte-pagina__header'>
         <h1 class='titulo-pagina'>Transportador de acordes</h1>
         <p class='transporte-pagina__intro'>
-          Pega un cifrado, elige cuántos semitonos subir o bajar y copia el resultado. La letra se
-          queda igual y los acordes se colocan en su sitio. Todo ocurre en tu navegador: no se
-          guarda nada y no hay que registrarse.
+          Pega un cifrado, elige los semitonos y copia el resultado. La letra se queda igual y todo
+          ocurre en tu navegador.
         </p>
       </header>
 
@@ -178,24 +177,16 @@ const faqSchema = {
       <section class='transporte-pagina__seccion' aria-labelledby='que-es'>
         <h2 id='que-es'>Qué significa transportar acordes</h2>
         <p>
-          Transportar —o transponer— es mover todos los acordes de una canción los mismos semitonos
-          para que suene en otro tono. Las relaciones entre ellos no cambian: si una copla va de Do a
-          Sol, transportada dos semitonos irá de Re a La. Cambia la altura; se mantiene la
-          estructura.
-        </p>
-        <p>
-          Se hace por dos motivos: porque la copla queda alta o baja para la voz, o porque quieres
-          tocar con formas cómodas sin cambiar la cejilla. En los dos casos el cifrado tiene que
-          moverse entero: transportar solo un acorde rompe la canción.
+          Transportar es mover todos los acordes los mismos semitonos para que suenen en otro tono.
+          Un semitono es un traste y doce son una octava, así que el transportador va de −11 a +11.
+          Las relaciones no cambian: si una copla va de Do a Sol, dos semitonos arriba irá de Re a
+          La.
         </p>
       </section>
 
       <section class='transporte-pagina__seccion' aria-labelledby='ejemplo'>
         <h2 id='ejemplo'>Ejemplo resuelto</h2>
-        <p>
-          Esta progresión sube dos semitonos. Cada acorde conserva su tipo: los mayores siguen
-          mayores y los menores siguen menores.
-        </p>
+        <p>Esta progresión sube dos semitonos y cada acorde conserva su tipo.</p>
         <div class='transporte-pagina__tabla'>
           <table>
             <caption>Do–Sol–Lam–Fa transportado +2 semitonos</caption>
@@ -215,47 +206,11 @@ const faqSchema = {
         </div>
       </section>
 
-      <section class='transporte-pagina__seccion' aria-labelledby='como-se-cuenta'>
-        <h2 id='como-se-cuenta'>Cómo se cuentan los semitonos</h2>
-        <p>
-          Un semitono es un traste. Subir dos semitonos es lo mismo que llevar el cifrado dos
-          trastes hacia el mástil. Doce semitonos son una octava: el acorde vuelve a llamarse igual,
-          y por eso el transportador se mueve entre −11 y +11.
-        </p>
-        <p>
-          Al transportar, las grafías con bemol se escriben con sostenido (Sib pasa a Si, Mib a Mi)
-          porque el cancionero usa sostenidos. Es la misma nota con otro nombre, no un error.
-        </p>
-      </section>
-
-      <section class='transporte-pagina__seccion' aria-labelledby='cuando'>
-        <h2 id='cuando'>Cuándo subir o bajar el tono</h2>
-        <ul class='transporte-pagina__lista'>
-          <li>
-            <strong>La voz manda.</strong> Si llegas ahogado al final de la copla, baja uno o dos
-            semitonos. Si te quedas corto en los graves, sube.
-          </li>
-          <li>
-            <strong>Con cejilla.</strong> Transporta el cifrado y después usa la cejilla para volver
-            a las formas abiertas: suena en el tono nuevo y se toca con las de siempre.
-          </li>
-          <li>
-            <strong>Para grabar o tocar con otros.</strong> Ajusta hasta que coincida con el
-            instrumento o la grabación de referencia.
-          </li>
-        </ul>
-      </section>
-
       <section class='transporte-pagina__seccion' aria-labelledby='formato'>
         <h2 id='formato'>El formato del texto</h2>
         <p>
-          Los acordes van en su propia línea, encima de la letra. Así el transportador distingue qué
-          es acorde y qué es letra: una línea que empieza por «La» o «Mi» no se toca si es letra.
-        </p>
-        <p>
-          Los acordes con barra se transportan por los dos lados (Do/Mi pasa a Re/Fa#) y los acordes
-          pegados sin espacio (SolLam) se separan solos. Lo que no reconoce lo deja igual: una
-          etiqueta mal escrita no se rompe, simplemente no se mueve.
+          Los acordes van en su propia línea, encima de la letra. Los que llevan barra se transportan
+          por los dos lados (Do/Mi pasa a Re/Fa#) y lo que no reconoce se deja igual.
         </p>
       </section>
 
@@ -272,17 +227,12 @@ const faqSchema = {
       </section>
 
       <p class='transporte-pagina__cierre'>
-        Si después de transportar no te suena como esperabas, dibuja la postura en el
+        Si no te suena como esperabas, dibuja la postura en el
         <a href='/reconocer-acorde' data-ga-event='click_reconocer_transportador'
           >reconocedor de acordes</a
         >
         o busca el acorde en el
-        <a href='/glosario' data-ga-event='click_glosario_transportador'>glosario completo</a>, con
-        todas sus posiciones y la digitación cuerda por cuerda. Y si la guitarra no está afinada,
-        empieza por el
-        <a href='/afinador-guitarra' data-ga-event='click_afinador_transportador'>afinador</a>; tienes
-        el resto en
-        <a href='/herramientas' data-ga-event='click_herramientas_transportador'>herramientas</a>.
+        <a href='/glosario' data-ga-event='click_glosario_transportador'>glosario</a>.
       </p>
     </article>
   </div>
