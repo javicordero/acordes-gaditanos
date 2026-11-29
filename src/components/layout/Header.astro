@@ -79,20 +79,24 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
     </div>
   </div>
 
-  <nav id='primary-menu' aria-label='Main navigation'>
-    <ul>
-      <li><a href='/'>Inicio</a></li>
-      <li><a href='/pedir-copla'>Pedir copla</a></li>
-      <li><a href='/lista'>Todas las coplas</a></li>
-      <li><a href='/autores'>Autores Destacados</a></li>
-      <li><a href='/glosario'>Glosario de acordes</a></li>
-      <li><a href='/herramientas' data-ga-event='click_herramientas_menu'>Herramientas</a></li>
-      <li><a href='/colaborar'>Colaborar</a></li>
-      <li><a href='/contacto'>Contacto</a></li>
-      <!-- <li><a href='/about'>Sobre nosotros</a></li> -->
-    </ul>
-  </nav>
 </header>
+
+<!-- El overlay va fuera del header: en móvil el header tiene
+     `will-change: transform` y convertiría este `position: fixed` en hijo
+     suyo, dejando el menú dentro de los 48 px de la barra. -->
+<nav id='primary-menu' aria-label='Main navigation' aria-hidden='true'>
+  <ul>
+    <li><a href='/'>Inicio</a></li>
+    <li><a href='/pedir-copla'>Pedir copla</a></li>
+    <li><a href='/lista'>Todas las coplas</a></li>
+    <li><a href='/autores'>Autores Destacados</a></li>
+    <li><a href='/glosario'>Glosario de acordes</a></li>
+    <li><a href='/herramientas' data-ga-event='click_herramientas_menu'>Herramientas</a></li>
+    <li><a href='/colaborar'>Colaborar</a></li>
+    <li><a href='/contacto'>Contacto</a></li>
+    <!-- <li><a href='/about'>Sobre nosotros</a></li> -->
+  </ul>
+</nav>
 
 <style>
   /* Header principal */
@@ -365,17 +369,32 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
     }
   }
 
-  /* Navegación principal */
+  /* Menú a pantalla completa con la lista a la izquierda: el padding usa la
+     misma fórmula que `.container-layout`, así los enlaces empiezan donde
+     empieza el contenido y las flechas acaban donde acaba. */
   nav {
-    padding-top: 120px;
+    --content-gutter: max(2.5vw, calc((100vw - var(--app-max-width)) / 2));
+    position: fixed;
+    inset: var(--nav-height) 0 0;
+    z-index: 9000;
     background-color: var(--surface-color);
-    height: 100vh;
-    width: 100%;
-    transform: translate(-150%);
     display: flex;
     flex-direction: column;
-    transition: transform 0.5s ease-in-out;
-    text-align: center;
+    justify-content: center;
+    /* El padding inferior extra compensa la altura de la barra: así la lista
+       queda centrada respecto a la pantalla, no solo al área bajo el header. */
+    padding: 20px var(--content-gutter) calc(20px + var(--nav-height));
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
 
     & ul {
       list-style: none;
@@ -383,8 +402,14 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      align-items: center;
+    }
+
+    & li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      &:first-child {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
     }
 
     & a {
@@ -392,35 +417,40 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
       color: var(--primary-contrast-color);
       font-family: 'Roboto Mono', monospace;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      font-size: 1.5rem;
-      position: relative;
-      display: inline-block;
+      font-size: clamp(1.35rem, 2.9vw, 1.75rem);
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      transition: color 0.18s ease;
 
       &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: -3px;
-        height: 3px;
-        width: 95%;
-        background: var(--primary-contrast-color);
-        transform-origin: left;
-        transform: scaleX(0);
-        transition: transform 0.3s ease;
+        content: '→';
+        margin-left: auto;
+        padding-left: 20px;
+        font-size: 1.25em;
+        color: rgba(252, 163, 17, 0.7);
+        transition: color 0.18s ease;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: #ffd178;
       }
 
       &:hover::after,
       &:focus-visible::after {
-        transform: scaleX(1);
+        color: #ffd178;
       }
     }
   }
 
-  /* Estados del menú hamburguesa abierto */
-  nav.is-open {
-    transform: translateX(0);
+  @media (prefers-reduced-motion: reduce) {
+    nav,
+    .menu-toggle span {
+      transition-duration: 0.01ms !important;
+    }
   }
 
   .menu-toggle.is-open span:nth-child(1) {
@@ -458,6 +488,17 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
       height: 20px;
       width: 28px;
       --bar-h: 3px;
+    }
+
+    /* En móvil la lista ocupa todo el ancho útil */
+    nav {
+      padding: 16px 16px calc(24px + var(--nav-height));
+
+      & a {
+        font-size: 1.3rem;
+        letter-spacing: 0.6px;
+        padding: 10px 0;
+      }
     }
 
     .branding .branding-title {
@@ -529,6 +570,12 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
   ::view-transition-group(site-header) {
     z-index: 9999;
   }
+
+  /* Evita que la página se mueva al abrir el menú (reserva la gutter) */
+  html.menu-open {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
 </style>
 
 <script>
@@ -538,17 +585,14 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
     const header = document.querySelector('header');
     const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
     const nav = document.querySelector('#primary-menu');
-    const branding = document.querySelector('.branding');
     const brandingTitle = document.querySelector('.branding-title');
-    const searchContainer = document.querySelector('.search-container');
-    const themeContainer = document.querySelector('.theme-container');
     const searchInput = document.querySelector<HTMLInputElement>('#header-search');
     const clearButton = document.querySelector<HTMLButtonElement>('.clear-search');
     const searchToggle = document.querySelector('.search-toggle');
     const searchWrapper = document.querySelector('.search-wrapper');
     const searchForm = document.querySelector('.search-form');
 
-    if (!toggle || !nav || !branding) return;
+    if (!toggle || !nav) return;
 
     // Ocultar header al hacer scroll hacia abajo en móvil (reaparece al subir)
     if (header) {
@@ -604,27 +648,6 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
       });
     }
 
-    toggle.onclick = () => {
-      const isOpen = nav.classList.contains('is-open');
-      if (isOpen) {
-        nav.classList.remove('is-open');
-        toggle.classList.remove('is-open');
-        nav.setAttribute('aria-hidden', 'true');
-        toggle.setAttribute('aria-expanded', 'false');
-        branding.classList.remove('is-hidden');
-        if (searchContainer) searchContainer.classList.remove('is-hidden');
-        if (themeContainer) themeContainer.classList.remove('is-hidden');
-      } else {
-        nav.classList.add('is-open');
-        toggle.classList.add('is-open');
-        nav.setAttribute('aria-hidden', 'false');
-        toggle.setAttribute('aria-expanded', 'true');
-        branding.classList.add('is-hidden');
-        if (searchContainer) searchContainer.classList.add('is-hidden');
-        if (themeContainer) themeContainer.classList.add('is-hidden');
-      }
-    };
-
     // Mostrar u ocultar el buscador
     const setSearchOpen = (open = false) => {
       if (!searchWrapper || !searchToggle) return;
@@ -647,6 +670,41 @@ const esInicio = Astro.url.pathname.replace(/\/+$/, '') === '';
         }
       }
     };
+
+    // Abrir/cerrar el menú: la barra se queda encima, así que logo, lupa,
+    // tema y la X siguen visibles al desplegarlo.
+    const setMenu = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggle.classList.toggle('is-open', open);
+      nav.setAttribute('aria-hidden', String(!open));
+      toggle.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('menu-open', open);
+      if (header) header.classList.remove('header-hidden');
+
+      if (open) {
+        // Recoger el buscador para que no estorbe encima del menú en móvil.
+        setSearchOpen(false);
+        nav.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+      }
+    };
+
+    toggle.onclick = () => setMenu(!nav.classList.contains('is-open'));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
+
+    // Con transiciones de vista el <html> se conserva: quitar la clase al
+    // navegar evita dejar el scroll bloqueado en la página de destino.
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+    document.addEventListener('astro:after-swap', () => {
+      document.documentElement.classList.remove('menu-open');
+    });
 
     // Toggle del buscador con botón de lupa
     if (searchToggle && searchWrapper && searchInput) {
