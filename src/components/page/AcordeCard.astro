@@ -122,7 +122,7 @@ const headingId = `acorde-${slug}`;
       </div>
     </section>
 
-    <figure>
+    <figure class='image-skeleton image-skeleton--loading' data-image-skeleton>
       <Image
         class='acorde-image'
         src={img}
@@ -176,7 +176,10 @@ const headingId = `acorde-${slug}`;
 
     {conGlosario && acordesPieza.length > 0 && <AcordesDeLaPieza acordes={acordesPieza} posturas={posturasPieza} />}
 
-    <div class='container-layout anuncio-movil'>
+    <div class='container-layout anuncio-movil anuncio-movil--skeleton'>
+      <div class='ad-skeleton' aria-hidden='true'>
+        <span></span><span></span><span></span>
+      </div>
       <Anuncio adSlot='8116046706' />
     </div>
 
@@ -312,6 +315,26 @@ const headingId = `acorde-${slug}`;
     width: 360px;
     max-width: 100%;
     margin: 0 auto;
+    overflow: hidden;
+    background: var(--card-background-color);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        transparent 20%,
+        color-mix(in srgb, var(--text-secondary-color) 12%, transparent) 45%,
+        transparent 70%
+      );
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    }
+
+    &:not(.image-skeleton--loading)::before {
+      display: none;
+    }
   }
 
   /* Antes solo se mostraba en móvil (display: none en escritorio). Desde el
@@ -322,10 +345,51 @@ const headingId = `acorde-${slug}`;
     margin: 0;
   }
 
-  /* Sin reserva de altura: si AdSense confirma que la unidad está vacía, se
-     colapsa también el margen y los gaps del contenedor flex. */
-  .anuncio-movil:has(ins[data-ad-status='unfilled']) {
-    display: none;
+  /* El hueco reservado evita que una respuesta tardía de AdSense desplace
+     la barra de herramientas y el cifrado. */
+  .anuncio-movil--skeleton {
+    position: relative;
+    min-block-size: 280px;
+    overflow: hidden;
+    background: var(--card-background-color);
+
+    & :global(ins.adsbygoogle) {
+      position: relative;
+      z-index: 1;
+    }
+
+    &:has(ins[data-ad-status]) .ad-skeleton {
+      opacity: 0;
+      animation: none;
+    }
+  }
+
+  .ad-skeleton {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    padding-inline: 12%;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+
+    & span {
+      display: block;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--text-secondary-color) 9%, transparent) 20%,
+        color-mix(in srgb, var(--text-secondary-color) 18%, transparent) 45%,
+        color-mix(in srgb, var(--text-secondary-color) 9%, transparent) 70%
+      );
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    }
+
+    & span:nth-child(2) { width: 78%; }
+    & span:nth-child(3) { width: 56%; }
   }
 
   img {
@@ -340,6 +404,24 @@ const headingId = `acorde-${slug}`;
     /* Optimizaciones de performance */
     content-visibility: auto;
     contain-intrinsic-size: 482px 320px;
+    position: relative;
+  }
+
+  @keyframes skeleton-shimmer {
+    to { background-position: -200% 0; }
+  }
+
+  @media (max-width: 640px) {
+    .anuncio-movil--skeleton {
+      min-block-size: 110px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    figure::before,
+    .ad-skeleton span {
+      animation: none;
+    }
   }
 
   figcaption {
@@ -924,6 +1006,20 @@ const headingId = `acorde-${slug}`;
       startAutoscroll(speedOptions, playBtn, pauseBtn);
     }
 
+    function inicializarSkeletonsImagen() {
+      document.querySelectorAll('[data-image-skeleton]').forEach(function(figura) {
+        var imagen = figura.querySelector('img');
+        if (!imagen) return;
+
+        function quitarSkeleton() {
+          figura.classList.remove('image-skeleton--loading');
+        }
+
+        if (imagen.complete && imagen.naturalWidth > 0) quitarSkeleton();
+        else imagen.addEventListener('load', quitarSkeleton, { once: true });
+      });
+    }
+
     // Pausa el autoscroll mientras se consulta un diagrama del glosario.
     var reanudarAlCerrarGlosario = false;
 
@@ -943,8 +1039,10 @@ const headingId = `acorde-${slug}`;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initAutoscroll);
+      document.addEventListener('DOMContentLoaded', inicializarSkeletonsImagen);
     } else {
       initAutoscroll();
+      inicializarSkeletonsImagen();
     }
   })();
 </script>
