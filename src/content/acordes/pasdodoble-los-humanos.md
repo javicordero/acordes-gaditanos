@@ -4,15 +4,15 @@ agrupacion: Los humanos
 year: 2026
 musica: Antonio Martínez Ares
 letra: Antonio Martínez Ares
-img: https://s1.abcstatics.com/lavozdigital/www/multimedia/carnaval/2026/01/29/humanos1-RwIVyIq5Bxy3TqjF7ARuUVP-1200x840@abc.jpeg
+img: 'https://s1.abcstatics.com/lavozdigital/www/multimedia/carnaval/2026/01/29/humanos1-RwIVyIq5Bxy3TqjF7ARuUVP-1200x840@abc.jpeg'
 cejilla: 0
 modalidad: Comparsa
 date: 06/02/2026
-video: https://www.youtube.com/embed/Qs_dNLU57Lk?si=PWgPakifYZmJR3uu
-cover: https://www.youtube.com/embed/jBE00YrwbCs?si=Upeyedg5Sgd-37pN
+video: 'https://www.youtube.com/embed/Qs_dNLU57Lk?si=PWgPakifYZmJR3uu'
+cover: 'https://www.youtube.com/embed/jBE00YrwbCs?si=Upeyedg5Sgd-37pN'
 autorCover: Acordes Gaditanos
 fraseClave: Viejo como estas arenas que visten de crema
-
+letraTitulo: Viejo
 ---
 <pre>
 <a>Laadd9</a>            <a>Do#m7</a>                <a>Sim7</a>
