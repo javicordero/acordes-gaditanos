@@ -5,12 +5,12 @@ year: 2018
 modalidad: Comparsa
 musica: Antonio Martínez Ares
 letra: Antonio Martínez Ares
-img: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5v5lnn4VH5dyZNrKSYcGx8dlmvATZTcPFguluUIGwXnVapYG9qkmJM0&s=10
+img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm5v5lnn4VH5dyZNrKSYcGx8dlmvATZTcPFguluUIGwXnVapYG9qkmJM0&s=10'
 cejilla: 2
 date: "25/11/2025"
 video: 'https://www.youtube.com/embed/UPobm_dDcrs?feature=player_embedded'
-fraseClave: "Venia pa acá a cantarte"
-
+fraseClave: Venia pa acá a cantarte
+letraTitulo: Venia pa acá
 ---
 <pre>
 <a>Mim</a>       <a>Si7</a>      <a>Mim</a>
