@@ -173,8 +173,10 @@ export const prerender = true;
 
   /* Editor */
   #vista-editor { flex:1; display:flex; flex-direction:column; min-height:0; background:var(--fondo); }
-  /* Editor a la izquierda (más ancho) y Base a la derecha. */
-  .cols { flex:1; display:grid; grid-template-columns:1.35fr 1fr; min-height:0; background:var(--fondo); }
+  /* Editor al ancho justo del cifrado (55 columnas + márgenes) y Base con el
+     resto: antes el Editor ocupaba 1.35fr y dejaba un gran blanco antes de Base.
+     El `ch` se mide con `--pre-size` para que siga cuadrando al usar Ajustar. */
+  .cols { flex:1; display:grid; grid-template-columns:minmax(0, calc(40px + 55ch)) minmax(0,1fr); width:100%; max-width:960px; margin:0 auto; min-height:0; background:var(--fondo); font-size:var(--pre-size,13px); }
   .cols.una { grid-template-columns:1fr; }
   /* Sin ficha con la que comparar, el hueco de Base se queda en gris pero ocupa
      su sitio: así el Editor no cambia de ancho entre fichas. En móvil

@@ -105,7 +105,9 @@ El mismo `<pre>` en texto que el revisor local, con los acordes coloreados y sug
   las líneas nuevas pierden la postura concreta (se avisa).
 - Las columnas son **Editor · Base**. Base compara con otra ficha (mismo año y pieza primero);
   si la agrupación no tiene otra, queda vacía en escritorio y oculta en móvil, para que el
-  Editor no cambie de ancho.
+  Editor no cambie de ancho. El Editor mide solo lo que ocupan las 55 columnas del cifrado
+  (`calc(40px + 55ch)`, con `ch` calculado con `--pre-size`) y el conjunto se centra con
+  `max-width:960px`: así no queda un blanco entre el texto del Editor y la columna Base.
 - El panel **Datos** (frontmatter editable) se pliega al tocar el textarea y la cabecera de
   vistas se oculta al editar. Editar los datos **no cambia el slug**: el archivo conserva su
   nombre y su URL. Incluye **Modalidad** como desplegable (Comparsa, Chirigota, Coro,
