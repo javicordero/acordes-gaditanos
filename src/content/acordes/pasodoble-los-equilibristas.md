@@ -5,10 +5,12 @@ year: 2017
 musica: El Noly
 letra: El Chapa
 modalidad: Comparsa
-img: https://carnaval.lavozdigital.es/wp-content/uploads/sites/15/2017/11/comparsa-los-equilibristas-cuartos-2.jpeg
+img: 'https://carnaval.lavozdigital.es/wp-content/uploads/sites/15/2017/11/comparsa-los-equilibristas-cuartos-2.jpeg'
 cejilla: 2
 date: "05/11/2026"
-video: https://www.youtube.com/embed/9Et0t_2T46Y
+video: 'https://www.youtube.com/embed/9Et0t_2T46Y'
+letraTitulo: Niña
+fraseClave: Niña tenemos algo pendiente
 ---
 <pre>
 <a>LaM7</a> <a>Sim</a>      <a>Mi7</a>     <a>LaM7</a>               <a>Sim</a>
