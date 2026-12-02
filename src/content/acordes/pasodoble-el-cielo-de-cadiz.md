@@ -5,17 +5,16 @@ year: 1998
 modalidad: Comparsa
 musica: Tino Tovar
 letra: Tino Tovar
-img: https://static-1.ivoox.com/audios/5/0/5/3/4261525883505_XXL.jpg
+img: 'https://static-1.ivoox.com/audios/5/0/5/3/4261525883505_XXL.jpg'
 cejilla: 3
 date: "25/11/2025"
-video: https://www.youtube.com/embed/93flpG6BIBs?si=i1PFJW55-g2nPISo
-
-
-fraseClave: En su pasaje en la Biblia
+video: 'https://www.youtube.com/embed/93flpG6BIBs?si=i1PFJW55-g2nPISo'
+fraseClave: En sus pasajes la Biblia
+letraTitulo: En sus pasajes la Biblia
 ---
 <pre>
-<a>Mim</a>                   <a>Lam7</a> <a>Si7</a>
-En su pasaje en la Biblia
+<a>Mim</a>                 <a>Lam7</a> <a>Si7</a>
+En sus pasajes la Biblia
                           <a>Mim</a>
 cuenta que Dios hizo al hombre
                       <a>Re</a>                   <a>Sol</a>
