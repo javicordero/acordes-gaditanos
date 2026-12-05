@@ -115,7 +115,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     autores: ['Ángel Subiela'],
     imagen: 'https://m.media-amazon.com/images/I/81ULQS4z5sL._SY522_.jpg',
     url: 'https://amzn.to/48qYNu1',
-    activo: true,
+    // Retirado: 0 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'libro_ares',
@@ -156,7 +157,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     autor: 'tusitala ed.',
     imagen: 'https://m.media-amazon.com/images/I/710To4tiPrL._SY385_.jpg',
     url: 'https://link.amazon/B0hs46w9h',
-    activo: true,
+    // Retirado: 0 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'generacion_tangai',
@@ -231,7 +233,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Púas con caja metálica',
     imagen: 'https://m.media-amazon.com/images/I/719n0LcSC-L._AC_SX522_.jpg',
     url: 'https://amzn.to/4prKSKS',
-    activo: true,
+    // Retirado: 2 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'guitarra_soporte',
@@ -240,7 +243,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Soporte para guitarra',
     imagen: 'https://m.media-amazon.com/images/I/61V2DtVXbqL._AC_SX679_.jpg',
     url: 'https://amzn.to/4pt1v8V',
-    activo: true,
+    // Retirado: 1 clic en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'metronomo_korg_ma2',
@@ -249,7 +253,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Metrónomo KORG MA-2',
     imagen: 'https://m.media-amazon.com/images/I/81CSCbONuOL._AC_AIweblab1392912,T3_SF1358,1358_PQ60_.jpg',
     url: 'https://link.amazon/B0du3epx2',
-    activo: true,
+    // Retirado: 1 clic en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'soporte_tel_guitarra',
@@ -258,7 +263,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Soporte de móvil para guitarra',
     imagen: 'https://m.media-amazon.com/images/I/710ucEDk7RL._AC_AIweblab1392912,T3_SF1358,1358_PQ60_.jpg',
     url: 'https://link.amazon/B04IJCG7N',
-    activo: true,
+    // Retirado: 0 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'kit_limpieza',
@@ -286,7 +292,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     autores: ['Juan Carlos Aragón'],
     imagen: 'https://m.media-amazon.com/images/I/41RsofNSvzL._AC_.jpg',
     url: 'https://amzn.to/3YvkiVX',
-    activo: true,
+    // Retirado: 2 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'taza_carnaval_cadiz',
@@ -295,7 +302,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Taza Carnaval de Cádiz',
     imagen: 'https://m.media-amazon.com/images/I/61F-SqJRsoL._AC_SX569_.jpg',
     url: 'https://link.amazon/B09Q0InZy',
-    activo: true,
+    // Retirado: 1 clic en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'juego_mesa',
@@ -304,7 +312,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Juego de mesa: «Después de Cádiz ni hablar»',
     imagen: 'https://m.media-amazon.com/images/I/61iRyEJNF4L._AC_SL1200_.jpg',
     url: 'https://amzn.to/3LuQCoW',
-    activo: true,
+    // Retirado: 2 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'felpudo_carnaval',
@@ -322,7 +331,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Taza Gran Teatro Falla',
     imagen: 'https://m.media-amazon.com/images/I/61JK9pDF-BL._AC_SX569_.jpg',
     url: 'https://link.amazon/B07Ddh6JL',
-    activo: true,
+    // Retirado: 2 clics en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'pito_madera',
@@ -331,7 +341,8 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Pito de Carnaval de madera',
     imagen: 'https://m.media-amazon.com/images/I/416cxZYzH+L._AC_SX679_.jpg',
     url: 'https://link.amazon/B049OAosD',
-    activo: true,
+    // Retirado: 1 clic en 30 días (05/11–04/12/2026). Reactivar con activo: true.
+    activo: false,
   },
   {
     id: 'juego_credo',
@@ -340,6 +351,106 @@ export const CATALOGO_AMAZON: ProductoAmazon[] = [
     nombre: 'Juego de mesa «El Credo»',
     imagen: 'https://m.media-amazon.com/images/I/41+AeV+9nTL._AC_SX569_.jpg',
     url: 'https://link.amazon/B0heOdg8C',
+    activo: true,
+  },
+
+  // ----- Añadidos 05/12/2026 -----
+  {
+    id: 'juancarlismo',
+    asin: '8419188247',
+    tipo: 'libro',
+    nombre: 'Juancarlismo: la palabra disfrazada',
+    autor: 'Sandra Pérez Castañeda',
+    autores: ['Juan Carlos Aragón'],
+    imagen: 'https://m.media-amazon.com/images/I/61UcSh0eoxL._SY522_.jpg',
+    url: 'https://link.amazon/B0cbOvN2m',
+    activo: true,
+  },
+  {
+    id: 'caminito_falla',
+    asin: '1082125024',
+    tipo: 'libro',
+    nombre: 'Caminito del Falla',
+    autor: 'Manuel Salguero Brenes',
+    imagen: 'https://m.media-amazon.com/images/I/61wUzebXUIL._SY522_.jpg',
+    url: 'https://link.amazon/B0bKEHvka',
+    activo: true,
+  },
+  {
+    id: 'eterno_febrero',
+    asin: '840985435X',
+    tipo: 'libro',
+    nombre: 'Eterno Febrero',
+    autor: 'Lidia Villalobos Pérez',
+    imagen: 'https://m.media-amazon.com/images/I/71r5CFc3ymL._SY522_.jpg',
+    url: 'https://link.amazon/B0f96G3br',
+    activo: true,
+  },
+  {
+    id: 'colorea_carnaval',
+    asin: 'B0G2Q6LNHD',
+    tipo: 'libro',
+    nombre: 'Colorea el Carnaval de Cádiz',
+    autor: 'Miguel J. Pereira',
+    imagen: 'https://m.media-amazon.com/images/I/71bJQkDLthL._SY522_.jpg',
+    url: 'https://link.amazon/B06PUyAjZ',
+    activo: true,
+  },
+  {
+    id: 'cejilla_daddario',
+    asin: 'B008BPI2HE',
+    tipo: 'guitarra',
+    nombre: "Cejilla D'Addario Tri-Action",
+    imagen: 'https://m.media-amazon.com/images/I/719xj-F1OwL._AC_SX679_.jpg',
+    url: 'https://link.amazon/B0fnBtCf6',
+    activo: true,
+  },
+  {
+    id: 'la_piconera',
+    asin: '8409848619',
+    tipo: 'libro',
+    nombre: 'La Piconera',
+    autor: 'Kiko Vidal',
+    imagen: 'https://m.media-amazon.com/images/I/71hX+jTpcbL._SY522_.jpg',
+    url: 'https://link.amazon/B0gJp6p0n',
+    activo: true,
+  },
+  {
+    id: 'luthiers_carnaval',
+    asin: '8412870131',
+    tipo: 'libro',
+    nombre: 'Les Luthiers en el carnaval de Cádiz',
+    autor: 'Juan Antonio Delgado Duarte',
+    imagen: 'https://m.media-amazon.com/images/I/61s5XlpZJ9L._SY522_.jpg',
+    url: 'https://link.amazon/B0bBlveIB',
+    activo: true,
+  },
+  {
+    id: 'sexo_droga_carnaval',
+    asin: 'B08SBDVBC9',
+    tipo: 'libro',
+    nombre: 'Sexo, droga y carnaval',
+    autor: 'Rafael María Pastrana Lorenzo',
+    imagen: 'https://m.media-amazon.com/images/I/71ML-ujDswL._SY522_.jpg',
+    url: 'https://link.amazon/B0h3lwe60',
+    activo: true,
+  },
+  {
+    id: 'mandalas_carnaval',
+    asin: 'B09WRTVCRZ',
+    tipo: 'libro',
+    nombre: 'Mandalas del Carnaval de Cádiz',
+    imagen: 'https://m.media-amazon.com/images/I/71oE0pVLKiL._SY522_.jpg',
+    url: 'https://link.amazon/B08miCjs5',
+    activo: true,
+  },
+  {
+    id: 'cejilla_basica',
+    asin: 'B0BWWJ3LS5',
+    tipo: 'guitarra',
+    nombre: 'Cejilla española con púas',
+    imagen: 'https://m.media-amazon.com/images/I/71mwn7OrbyL._AC_SX679_.jpg',
+    url: 'https://link.amazon/B06U9OvO7',
     activo: true,
   },
 ];
