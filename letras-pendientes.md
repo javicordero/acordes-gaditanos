@@ -90,6 +90,7 @@ llevan `?` hay que resolverlas mirando el listado de agrupaciones del cancionero
 | 58 | Presentación Los Calaíta 2025 (Bona nit a tots) | Comparsa Los Calaíta (Fuimos a por tabaco) una chirigota de toda la vida... | ? | encontrada |  | https://letrasdecarnaval.com/letra/chirigota-comparsa-los-calaita-fuimos-a-por-tabaco-una-chirigota-de-toda-la-vida-2025-presentacion | tarjeta https://trello.com/c/dOhQqE1L · letra en .cache/letra-calaitas-presentacion.txt (98 versos) · borrador en borradores (presentacion-comparsa-los-calaita-fuimos-a-por-tabaco-una-chirigota-de-toda-la-vida) con la letra maquetada y SIN acordes: es música propia, no hay ficha base |
 | 59 | Juan se levantó | El creador | pasodoble-el-creador | con acordes | pasodoble-el-creador-juan-se-levanto |  |  |
 | 60 | Tú sabes cuánto te quiero | Los Chatarra | pasodoble-los-chatarra | con acordes | pasodoble-los-chatarra-tu-sabes-cuanto-te-quiero |  | 2 avisos de metrica (v11, 16) |
+| 61 | Pregunta a veces la gente | El Cielo de Cádiz | pasodoble-el-cielo-de-cadiz | con acordes | pasodoble-el-cielo-de-cadiz-pregunta-a-veces-la-gente |  | 5 avisos de metrica (v3, 5, 15, 21, 24); letra pegada por el usuario |
 
 ## Historial
 
